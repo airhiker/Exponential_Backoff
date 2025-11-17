@@ -1,0 +1,16 @@
+cc_library(
+    name = "exponential_backoff",
+    hdrs = ["ExponentialBackoff.h"],
+    copts = ["-std=c++17"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "main",
+    srcs = ["main.cpp"],
+    deps = [
+        ":exponential_backoff",
+    ],
+    copts = ["-std=c++17"],
+    linkopts = ["-pthread"],
+)
